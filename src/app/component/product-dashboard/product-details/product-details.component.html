@@ -1,0 +1,23 @@
+<div class="card" *ngIf="productObj">
+    
+    <img [src]="productObj.image"
+     [alt]="productObj.pname" 
+     class="card-image-top product-img" >
+
+     <div class="card-body">
+        <p>
+            The product is {{productObj.pname}} & its status is <strong>{{productObj.pstatus}}</strong>
+        </p>
+     </div>
+
+     <div class="card-footer d-flex justify-content-between">
+        <button 
+        [routerLink]="['/product', productid, 'edit']"
+        class="mr-3" mat-raised-button color="primary">Edit</button>
+        
+        <button
+        (click)="onRemove()"  
+        mat-raised-button color="warn">Remove</button>
+     </div>
+</div> 
+
